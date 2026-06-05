@@ -1,0 +1,58 @@
+# robots.txt — Countryside Estates Nursing
+# https://countrysideestatesnursing.com
+
+# Reputable search crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Slurp
+Allow: /
+
+# Modern AI crawlers — explicitly welcomed for accurate representation
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Default — allow all other well-behaved crawlers
+User-agent: *
+Allow: /
+
+# AI-optimized facility summary
+# llms.txt: https://countrysideestatesnursing.com/llms.txt
+
+Sitemap: https://countrysideestatesnursing.com/sitemap.xml

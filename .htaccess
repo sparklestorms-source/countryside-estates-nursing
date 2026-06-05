@@ -1,0 +1,32 @@
+# ============================================================
+# Countryside Estates Nursing — Apache security configuration
+# (mod_headers + mod_rewrite) for non-Netlify/Cloudflare hosts
+# ============================================================
+
+# ----- Force HTTPS -----
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Redirect all http:// requests to https:// (honor proxy header behind CDN)
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP:X-Forwarded-Proto} =http
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# ----- Security headers -----
+<IfModule mod_headers.c>
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; frame-src https://www.google.com https://maps.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+  Header always set Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), camera=(), microphone=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=(), interest-cohort=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+</IfModule>
+
+# ----- Serve security.txt with correct type -----
+<IfModule mod_mime.c>
+  AddType text/plain .txt
+</IfModule>
+
+# Custom error page
+ErrorDocument 404 /404.html

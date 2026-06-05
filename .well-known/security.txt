@@ -1,0 +1,6 @@
+# RFC 9116 — Security contact information
+# Countryside Estates Nursing
+Contact: mailto:security@countrysideestatesnursing.com
+Expires: 2027-06-05T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://countrysideestatesnursing.com/.well-known/security.txt
